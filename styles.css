@@ -1,0 +1,314 @@
+:root {
+    --bg-rack: #1a1a1a;
+    --enclosure-grey: #9ea5ab;
+    --enclosure-shadow: inset 2px 2px 5px rgba(255, 255, 255, 0.4), inset -2px -2px 5px rgba(0, 0, 0, 0.3);
+    --contactor-black: #1a1a1a;
+    --label-white: #f0f0f0;
+    --screw-brass: #d4af37;
+    --screw-silver: #bdc3c7;
+    --shadow-hard: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+* {
+    box-sizing: border-box;
+    user-select: none;
+}
+
+body {
+    margin: 0;
+    background-color: #050505;
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+#app-container {
+    position: relative;
+    width: 1200px;
+    height: 800px;
+    background-color: var(--bg-rack);
+    border: 20px solid #000;
+    border-radius: 10px;
+    box-shadow: 0 0 50px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+    gap: 20px;
+}
+
+#rack-mount {
+    position: relative;
+    /* z-index: 1; REMOVED to allow terminals to sit above cables */
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    height: 100%;
+    pointer-events: none;
+    /* Allow clicks to pass through empty space */
+}
+
+.component-row {
+    display: flex;
+    gap: 20px;
+    padding: 10px;
+    border-bottom: 2px solid #000;
+    min-height: 200px;
+    align-items: center;
+}
+
+/* Component Styling (Square D Style) */
+.component {
+    background: var(--enclosure-grey);
+    border: 1px solid #7f8c8d;
+    border-radius: 8px;
+    /* Rounded corners like the box */
+    box-shadow:
+        5px 5px 15px rgba(0, 0, 0, 0.5),
+        var(--enclosure-shadow);
+    padding: 15px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    color: #333;
+    pointer-events: auto;
+    /* Re-enable clicks on components */
+}
+
+.component-header {
+    font-family: 'Roboto Mono', monospace;
+    font-size: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    color: #444;
+    margin-bottom: 10px;
+    border-bottom: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Mounting Screws */
+.screw {
+    width: 10px;
+    height: 10px;
+    background: radial-gradient(circle at 30% 30%, #eee, #999);
+    border-radius: 50%;
+    box-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+    border: 1px solid #777;
+}
+
+/* Terminals */
+.terminal-strip {
+    display: flex;
+    justify-content: space-around;
+    background: transparent;
+    padding: 5px;
+    border: none;
+}
+
+.terminal {
+    width: 30px;
+    height: 30px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    position: relative;
+    z-index: 200;
+    /* Ensure above cable layer (100) */
+}
+
+.terminal:hover .screw-head {
+    filter: brightness(1.2);
+}
+
+.terminal .label {
+    color: #ffffff;
+    font-size: 10px;
+    font-family: 'Roboto Mono', monospace;
+    margin-top: 2px;
+    text-shadow: 1px 1px 2px #000;
+    pointer-events: none;
+    /* Let clicks pass through label to terminal */
+}
+
+.screw-head {
+    width: 18px;
+    height: 18px;
+    background: radial-gradient(circle, #f1c40f 0%, #b7950b 100%);
+    /* Brighter Brass */
+    border-radius: 50%;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    border: 1px solid #886e06;
+}
+
+.screw-head .slot {
+    width: 12px;
+    height: 2px;
+    background-color: #564303;
+    border-radius: 1px;
+    transform: rotate(45deg);
+}
+
+.terminal.connected .screw-head::after {
+    content: '';
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    background-color: #0f0;
+    /* Debug indicator for connection */
+    border-radius: 50%;
+    opacity: 0.5;
+    display: none;
+    /* Hide for now, use cable visual */
+}
+
+/* Cable Layer */
+#cable-layer {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 100;
+    /* On top */
+    pointer-events: none;
+    /* Let clicks pass through to terminals */
+}
+
+/* Cable Styling */
+path.cable {
+    fill: none;
+    stroke-width: 6;
+    stroke-linecap: round;
+    filter: drop-shadow(3px 5px 3px rgba(0, 0, 0, 0.5));
+    cursor: pointer;
+    pointer-events: stroke;
+}
+
+path.cable:hover {
+    filter: drop-shadow(3px 5px 3px rgba(255, 255, 255, 0.2));
+}
+
+path.cable-core {
+    fill: none;
+    stroke-width: 2;
+    stroke: rgba(255, 255, 255, 0.1);
+    pointer-events: none;
+}
+
+/* Specific Components */
+#power-supply {
+    width: 220px;
+    height: 160px;
+    background: #2c3e50;
+    /* Darker industrial blue/grey */
+    border: 2px solid #34495e;
+    color: #ecf0f1;
+}
+
+#motor-starter {
+    width: 320px;
+    height: 380px;
+    /* Taller for the box look */
+    padding: 0;
+    /* Let internal container handle padding */
+    background: var(--enclosure-grey);
+    box-shadow:
+        inset 0 0 20px rgba(0, 0, 0, 0.2),
+        /* Depth inside box */
+        5px 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+
+
+#push-button-station {
+    width: 140px;
+    height: 220px;
+    background: #dcdcdc;
+    /* Lighter grey */
+    border: 1px solid #bbb;
+}
+
+#push-button-station .component-header {
+    color: #333;
+}
+
+.push-button {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 4px solid #555;
+    box-shadow: 0 4px 5px rgba(0, 0, 0, 0.4), inset 0 2px 5px rgba(255, 255, 255, 0.4);
+    margin: 10px auto;
+    cursor: pointer;
+    transition: transform 0.1s;
+}
+
+.push-button:active {
+    transform: scale(0.95);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), inset 0 5px 10px rgba(0, 0, 0, 0.6);
+}
+
+.btn-start {
+    background: radial-gradient(circle at 30% 30%, #2ecc71, #27ae60);
+}
+
+.btn-stop {
+    background: radial-gradient(circle at 30% 30%, #e74c3c, #c0392b);
+}
+
+#motor {
+    width: 200px;
+    height: 200px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #555, #222);
+    box-shadow: 5px 10px 20px rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#motor-shaft {
+    width: 40px;
+    height: 40px;
+    background: #888;
+    border-radius: 50%;
+    border: 2px solid #000;
+    position: relative;
+}
+
+#motor-shaft::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 2px;
+    background: #000;
+    transform-origin: center;
+}
+
+.spinning {
+    animation: spin 0.1s linear infinite;
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}

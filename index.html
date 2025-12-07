@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Motor Starter Simulator</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+    <link rel="stylesheet" href="multimeter.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Roboto+Mono:wght@400;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <div id="app-container">
+        <div id="rack-mount">
+            <!-- Components will be injected here -->
+            <div class="component-row" id="power-row"></div>
+            <div class="component-row" id="control-row"></div>
+            <div class="component-row" id="motor-row"></div>
+        </div>
+        <svg id="cable-layer"></svg>
+        <div id="diagnostics"
+            style="position: absolute; top: 20px; right: 20px; background: rgba(0,0,0,0.8); color: #0f0; padding: 10px; border: 1px solid #0f0; font-family: monospace; font-size: 12px; pointer-events: none; white-space: pre;">
+            System Status: STANDBY</div>
+        <div id="ui-controls"
+            style="position: absolute; top: 150px; right: 20px; z-index: 200; display: flex; flex-direction: column; gap: 10px;">
+            <button id="btn-undo"
+                style="padding: 10px 20px; background: #f39c12; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: 'Inter', sans-serif;">Undo</button>
+            <button id="btn-clear"
+                style="padding: 10px 20px; background: #c0392b; color: white; border: none; border-radius: 4px; cursor: pointer; font-family: 'Inter', sans-serif;">Clear
+                Wires</button>
+        </div>
+
+        <div id="scenario-unlock-notification">
+            🎉 TROUBLESHOOTING MODE UNLOCKED! 🎉<br>
+            <span style="font-size: 16px; font-weight: normal;">(Check the new panel on the right)</span>
+        </div>
+
+        <div id="scenario-panel">
+            <div style="font-weight: bold; margin-bottom: 5px; border-bottom: 1px solid #7f8c8d; padding-bottom: 5px;">
+                Training Scenarios</div>
+            <button class="scenario-btn active" data-scenario="normal">✅ Normal Operation</button>
+            <button class="scenario-btn" data-scenario="fault1">⚠️ Scenario 1: Dead Coil</button>
+            <button class="scenario-btn" data-scenario="fault2">⚠️ Scenario 2: Tripped OL</button>
+            <button class="scenario-btn" data-scenario="fault3">⚠️ Scenario 3: Bad Stop</button>
+            <div style="margin-top: 10px; font-size: 10px; color: #bdc3c7; font-style: italic;">Select a fault, then use
+                the meter to find it!</div>
+        </div>
+    </div>
+
+    <div id="multimeter">
+        <div id="meter-display">--.-</div>
+        <div id="dial-area">
+            <div class="dial-label label-off">OFF</div>
+            <div class="dial-label label-vac">VAC</div>
+            <div class="dial-label label-ohm">Ω</div>
+            <div class="dial-label label-cont" title="Continuity">CONT</div>
+            <div id="meter-dial" style="transform: rotate(0deg);"></div>
+        </div>
+        <div id="probe-storage">
+            <!-- Probes will be injected dynamically or statically here -->
+        </div>
+    </div>
+
+    </div>
+
+    <!-- Templates for Components -->
+    <template id="terminal-template">
+        <div class="terminal" data-id="">
+            <div class="screw-head">
+                <div class="slot"></div>
+            </div>
+            <div class="label"></div>
+        </div>
+    </template>
+
+    <script src="script.js?v=2"></script>
+</body>
+
+</html>

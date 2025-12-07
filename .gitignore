@@ -1,0 +1,16 @@
+
+# Backups
+*.bak
+*.swp
+*.tmp
+
+# OS generated
+.DS_Store
+Thumbs.db
+
+# Python
+__pycache__/
+*.py[cod]
+
+# Node (just in case)
+node_modules/
